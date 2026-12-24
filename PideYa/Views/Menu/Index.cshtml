@@ -1,0 +1,32 @@
+@model List<PideYa.Models.Producto>
+@{
+    ViewData["Title"] = "Menú";
+}
+
+<h2>Menú disponible</h2>
+<p><a asp-controller="MenuAdmin" asp-action="Index">Ir a administración →</a></p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No hay productos disponibles en este momento.</div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Nombre</td>
+                    <td>Q @item.Precio.ToString("N2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
