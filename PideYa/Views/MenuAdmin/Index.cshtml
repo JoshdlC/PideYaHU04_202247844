@@ -1,0 +1,47 @@
+@model List<PideYa.Models.Producto>
+@{
+    ViewData["Title"] = "Administración del Menú";
+}
+
+<h2>Administración del Menú (HU-04)</h2>
+<p><a asp-controller="Menu" asp-action="Index">Ver menú del estudiante →</a></p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Nombre</td>
+                <td>Q @item.Precio.ToString("N2")</td>
+                <td>
+                    @if (item.Disponible)
+                    {
+                        <span class="badge bg-success">Activo</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Inactivo</span>
+                    }
+                </td>
+                <td>
+                    <form asp-action="CambiarEstado" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn btn-sm @(item.Disponible ? "btn-warning" : "btn-success")">
+                            @(item.Disponible ? "Desactivar" : "Activar")
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
